@@ -1,44 +1,90 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaChevronDown } from "react-icons/fa";
+
+import {
+  FaChevronDown,
+  FaBars,
+  FaTimes,
+} from "react-icons/fa";
 
 const Navbar = () => {
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <nav className="navbar">
+
       <div className="navbar-container">
 
-        {/* Logo */}
+        {/* LOGO */}
         <div className="logo">
           Adhishrihaan
         </div>
 
-        {/* Nav Links */}
-        <ul className="nav-links">
+        {/* MENU ICON */}
+        <div
+          className="menu-icon"
+          onClick={() => setMenuOpen(true)}
+        >
+          <FaBars />
+        </div>
+
+        {/* NAV LINKS */}
+
+        <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
+
+          {/* CLOSE ICON */}
+          <div
+            className="close-icon"
+            onClick={() => setMenuOpen(false)}
+          >
+            <FaTimes />
+          </div>
 
           <li>
-            <Link to="/">HOME</Link>
+            <Link to="/" onClick={() => setMenuOpen(false)}>
+              HOME
+            </Link>
           </li>
 
           <li>
-            <Link to="/about">ABOUT</Link>
+            <Link to="/about" onClick={() => setMenuOpen(false)}>
+              ABOUT
+            </Link>
           </li>
 
           <li>
-            <Link to="/the-shrihaan-sahyog-grant">
+            <Link
+              to="/the-shrihaan-sahyog-grant"
+              onClick={() => setMenuOpen(false)}
+            >
               THE SHRIHAAN SAHYOG GRANT
             </Link>
           </li>
 
           <li>
-            <Link to="/initiative">INITIATIVES</Link>
+            <Link
+              to="/initiative"
+              onClick={() => setMenuOpen(false)}
+            >
+              INITIATIVES
+            </Link>
           </li>
 
           <li>
-            <Link to="/our-impact">OUR IMPACT</Link>
+            <Link
+              to="/our-impact"
+              onClick={() => setMenuOpen(false)}
+            >
+              OUR IMPACT
+            </Link>
           </li>
 
           <li className="dropdown">
-            <Link to="/events">
+            <Link
+              to="/events"
+              onClick={() => setMenuOpen(false)}
+            >
               EVENTS
             </Link>
 
@@ -46,13 +92,19 @@ const Navbar = () => {
           </li>
 
           <li>
-            <Link to="/news-media">
+            <Link
+              to="/news-media"
+              onClick={() => setMenuOpen(false)}
+            >
               NEWS & MEDIA
             </Link>
           </li>
 
           <li className="dropdown">
-            <Link to="/get-involved">
+            <Link
+              to="/get-involved"
+              onClick={() => setMenuOpen(false)}
+            >
               GET INVOLVED
             </Link>
 
@@ -60,7 +112,9 @@ const Navbar = () => {
           </li>
 
         </ul>
+
       </div>
+
     </nav>
   );
 };
